@@ -113,11 +113,8 @@ Portfolio/
 │       ├── 03_skills.png
 │       └── 04_experience_certs.png
 ├── public/                       # Static public assets
-│   ├── certificates/             # Verified certification credentials
-│   │   └── metigator_aspnetcore.png
 │   ├── cv/                       # The three CVs linked from the Download CV menu
-│   ├── favicon.ico
-│   └── .nojekyll
+│   └── .nojekyll                 # Lets GitHub Pages serve the _next folder
 ├── src/
 │   ├── app/                      # Next.js App Router root
 │   │   ├── favicon.ico
