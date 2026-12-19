@@ -30,6 +30,7 @@ export default function Projects() {
     'e-commerce-fullstack': 'from-blue-600/20 via-indigo-600/20 to-purple-600/20 border-blue-500/20',
     'gym-management-system': 'from-emerald-600/20 via-teal-600/20 to-cyan-600/20 border-emerald-500/20',
     'cinema-streaming': 'from-purple-600/20 via-pink-600/20 to-rose-600/20 border-purple-500/20',
+    'vaultshare': 'from-slate-600/20 via-indigo-600/20 to-teal-600/20 border-teal-500/20',
   };
 
   const projectIcons: Record<string, string> = {
@@ -37,6 +38,7 @@ export default function Projects() {
     'e-commerce-fullstack': '🛍️',
     'gym-management-system': '🏋️',
     'cinema-streaming': '🎬',
+    'vaultshare': '🔐',
   };
 
   return (

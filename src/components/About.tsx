@@ -60,7 +60,7 @@ export default function About() {
             </p>
 
             <p className="text-gray-400 font-outfit text-base leading-relaxed mb-8">
-              I learned the stack through Route Academy&apos;s back-end and front-end diplomas and a Metigator ASP.NET Core course, then used it to build two full-stack projects that are live with demo logins. I care about clean, readable code and about understanding why each design decision is made, not just making it work.
+              I learned the stack through Route Academy&apos;s back-end and front-end diplomas and a Metigator ASP.NET Core course, then used it to build two full-stack projects that are live with demo accounts, and the frontend of our graduation project, VaultShare. I care about clean, readable code and about understanding why each design decision is made, not just making it work.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 p-4 rounded-2xl glass-panel border border-white/5 bg-white/2">

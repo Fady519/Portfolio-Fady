@@ -53,6 +53,9 @@ export interface Skill {
   note: string;
 }
 
+// The site is served from /Portfolio-Fady on GitHub Pages; locally (npm run dev) from /.
+const BASE_PATH = process.env.NODE_ENV === 'production' ? '/Portfolio-Fady' : '';
+
 export const PERSONAL_INFO = {
   name: 'Fady Kaiser Gerges',
   title: 'Junior Full-Stack .NET Developer',
@@ -62,19 +65,19 @@ export const PERSONAL_INFO = {
   github: 'https://github.com/Fady519',
   linkedin: 'https://www.linkedin.com/in/fady-kaiser/',
   cv: {
-    backend: 'https://drive.google.com/file/d/10__8MX8fpicJ1aKHs2QahLJ7hly8KYMb/view?usp=sharing',
-    frontend: 'https://drive.google.com/file/d/1D-cZHo0aYyYqZI8w16qMPNNe3MKY8nth/view?usp=sharing',
-    fullStack: 'https://drive.google.com/file/d/1o7nuMuKR1vMOCwGmaLRHMif4tSeIrtCr/view?usp=sharing'
+    backend: `${BASE_PATH}/cv/Fady_Kaiser_Backend_Developer_CV.pdf`,
+    frontend: `${BASE_PATH}/cv/Fady_Kaiser_Frontend_Developer_CV.pdf`,
+    fullStack: `${BASE_PATH}/cv/Fady_Kaiser_FullStack_Developer_CV.pdf`
   },
   whatsapp: 'https://wa.me/201201575765',
-  bio: 'Junior Full-Stack .NET Developer and Computer Science student at HTI (Class of 2027). I build complete web applications: ASP.NET Core Web APIs with EF Core and SQL Server on the backend, and React / Next.js with TypeScript on the frontend. My two full-stack projects are live with demo logins.',
+  bio: 'Junior Full-Stack .NET Developer and Computer Science student at HTI (Class of 2027). I build complete web applications: ASP.NET Core Web APIs with EF Core and SQL Server on the backend, and React / Next.js with TypeScript on the frontend. My two full-stack projects are live with demo accounts, and in my graduation project, VaultShare, I built the React frontend and the in-browser encryption.',
   aboutCode: `var fady = new Developer {
   Name = "Fady Kaiser",
   Role = "Junior Full-Stack .NET Developer",
-  Backend = new[] { "ASP.NET Core 10", "EF Core 10", "RESTful APIs", "SQL Server", "Output Caching" },
+  Backend = new[] { "ASP.NET Core 10", "EF Core 10", "SQL Server", "SignalR", "Output Caching" },
   Frontend = new[] { "React 19", "Next.js 16", "TypeScript", "Tailwind CSS 4", "TanStack Query" },
   Architecture = new[] { "Layered (3-tier) Architecture", "Onion Architecture", "Repository & Unit of Work" },
-  Testing = new[] { "xUnit", "Integration Tests (379)", "Playwright", "Vitest" },
+  Quality = new[] { "xUnit (600+ test cases)", "Playwright", "Vitest", "k6 load tests" },
   Interests = new[] { "Clean Code", "Testing", "Knowing why a design works" },
   OpenTo = "Junior Full-Stack / Backend roles & internships"
 };`
@@ -82,39 +85,40 @@ export const PERSONAL_INFO = {
 
 export const SKILLS: Record<'backend' | 'frontend' | 'architecture' | 'tools', Skill[]> = {
   backend: [
-    { name: 'C#', note: 'Power Fitness and LuxeStore APIs' },
-    { name: 'ASP.NET Core Web API', note: 'Power Fitness (96 endpoints) and LuxeStore' },
+    { name: 'C#', note: 'Power Fitness and Velora APIs' },
+    { name: 'ASP.NET Core Web API', note: 'Power Fitness (140+ endpoints) and Velora' },
     { name: 'Entity Framework Core', note: 'Migrations, specifications, RowVersion concurrency' },
     { name: 'SQL Server', note: 'Database for both full-stack projects' },
     { name: 'LINQ', note: 'Queries, paging and dashboard stats' },
     { name: 'ASP.NET Core MVC', note: 'Route Academy course projects' },
-    { name: 'SignalR', note: 'Studied in a course, planned for my next project' },
-    { name: 'xUnit', note: '379 integration tests in Power Fitness' }
+    { name: 'SignalR', note: 'Live staff notifications in Power Fitness' },
+    { name: 'xUnit', note: '600+ integration test cases in Power Fitness, plus Velora' }
   ],
   frontend: [
-    { name: 'React 19 & Next.js 16', note: 'Power Fitness, LuxeStore, Admin Dashboard' },
-    { name: 'TypeScript', note: 'Power Fitness, Admin Dashboard, LuxeStore API client' },
+    { name: 'React 19 & Next.js 16', note: 'Power Fitness, Velora, Admin Dashboard' },
+    { name: 'TypeScript', note: 'Power Fitness, VaultShare, Admin Dashboard' },
     { name: 'Tailwind CSS 4', note: 'Power Fitness, Admin Dashboard, this portfolio' },
-    { name: 'JavaScript (ES6+)', note: 'LuxeStore storefront, Cinema+' },
-    { name: 'TanStack Query', note: 'Server state in Power Fitness' },
-    { name: 'Redux Toolkit / Context API', note: 'Redux in Power Fitness, Context in LuxeStore' },
+    { name: 'JavaScript (ES6+)', note: 'Velora storefront, Cinema+' },
+    { name: 'TanStack Query', note: 'Server state in Power Fitness and VaultShare' },
+    { name: 'Redux Toolkit / Context API', note: 'Redux in Power Fitness, Context in Velora' },
     { name: 'React Hook Form + Zod', note: 'Power Fitness forms, Admin Dashboard' },
-    { name: 'HTML5 & CSS3', note: 'All projects; LuxeStore uses plain CSS' }
+    { name: 'HTML5 & CSS3', note: 'All projects; Velora uses a plain-CSS design system' },
+    { name: 'Web Crypto API & Web Workers', note: 'In-browser AES-256-GCM / RSA-OAEP encryption in VaultShare' }
   ],
   architecture: [
     { name: 'Layered (3-tier) Architecture', note: 'Power Fitness: API / BLL / DAL' },
-    { name: 'Onion Architecture', note: 'LuxeStore' },
+    { name: 'Onion Architecture', note: 'Velora' },
     { name: 'Repository & Unit of Work', note: 'Both full-stack projects' },
-    { name: 'Specification Pattern', note: 'LuxeStore catalog paging and filtering' },
+    { name: 'Specification Pattern', note: 'Velora catalog paging and filtering' },
     { name: 'REST API Design & RFC 9457', note: 'Problem Details error responses' },
     { name: 'SOLID & OOP', note: 'Applied across both APIs' }
   ],
   tools: [
     { name: 'JWT & ASP.NET Core Identity', note: 'Rotating refresh tokens, role-based policies' },
-    { name: 'Output Caching', note: 'LuxeStore catalog, evicted by tag on admin changes' },
-    { name: 'Stripe (test mode)', note: 'LuxeStore PaymentIntents and signed webhook' },
-    { name: 'Playwright & Vitest', note: 'End-to-end and component tests' },
-    { name: 'Postman & Swagger / OpenAPI', note: 'Live API docs for both projects' },
+    { name: 'Output Caching & Rate Limiting', note: 'Both APIs; cache evicted by tag on admin changes' },
+    { name: 'Stripe (test mode)', note: 'Velora Payment Element, verified on the server' },
+    { name: 'Playwright, Vitest & k6', note: 'End-to-end, component and load tests' },
+    { name: 'Postman & Swagger / OpenAPI', note: 'API docs and testing during development' },
     { name: 'Git & GitHub', note: 'All projects' }
   ]
 };
@@ -122,22 +126,22 @@ export const SKILLS: Record<'backend' | 'frontend' | 'architecture' | 'tools', S
 export const PROJECTS: Project[] = [
   {
     id: 'gym-management-system',
-    title: 'Power Fitness — Gym Management System',
+    title: 'Power Fitness — Gym Platform',
     category: 'Full-Stack',
-    description: 'A full-stack gym platform: public website plus Admin, Trainer and Member portals in English & Arabic (RTL), backed by a 96-endpoint ASP.NET Core 10 API with 379 integration tests.',
-    longDescription: 'Power Fitness is a full-stack gym management system with an ASP.NET Core 10 Web API backend and a Next.js 16 (React 19, TypeScript, Tailwind CSS 4) frontend. Built in a 3-layer architecture (API / Business Logic / Data Access with Repository + Unit of Work) exposing 96 REST endpoints, verified by 379 xUnit integration tests against a real SQL Server. Features bilingual English/Arabic localization with full RTL layout, a membership lifecycle (freeze, renew, partial refund), class booking with capacity and trainer-clash rules, and QR code check-in.',
-    techStack: ['ASP.NET Core 10', 'EF Core 10', 'SQL Server', 'FluentValidation', 'JWT Bearer', 'xUnit', 'Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'TanStack Query'],
+    description: 'A full-stack gym platform: public website plus Admin, Trainer and Member portals in English & Arabic (RTL), on a 140+ endpoint ASP.NET Core 10 API with 600+ integration test cases.',
+    longDescription: 'Power Fitness is a full-stack gym management system with an ASP.NET Core 10 Web API and a Next.js 16 (React 19, TypeScript, Tailwind CSS 4) frontend, built to run a real gym day to day. The API has a 3-layer architecture (API / Business Logic / Data Access with Repository + Unit of Work), 140+ REST endpoints and four roles, and is covered by 600+ xUnit integration test cases against a real SQL Server plus Playwright end-to-end tests. It covers the whole membership lifecycle, class booking, QR check-in, member payment requests, live staff notifications, reports and an audit log, in English and Arabic with a full RTL layout. A k6 load test took it from 150 to 1,705 requests per second.',
+    techStack: ['ASP.NET Core 10', 'EF Core 10', 'SQL Server', 'SignalR', 'FluentValidation', 'Serilog', 'xUnit', 'k6', 'Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'TanStack Query'],
     features: [
-      'Bilingual English & Arabic (RTL) UI with next-intl: language detected from the browser and remembered; Lighthouse 100 in Accessibility, Best Practices and SEO on the live site.',
-      '3-layer architecture (API / BLL / DAL) with 96 REST endpoints and 379 integration tests, including RowVersion concurrency on class bookings.',
-      'Short-lived (15-min) JWT access tokens plus rotating, SHA-256-hashed refresh tokens in an HttpOnly cookie with reuse detection; role-based policies for SuperAdmin, Admin, Trainer and Member.',
-      'Membership management: freeze, renew and partial refund, plus class capacity enforcement and a 2-hour booking cancellation deadline.',
-      'Trainer clash and speciality checks, plus QR code check-in (one per day, refused scans logged with the reason).',
-      'One-click demo logins on the login page for Admin, Trainer, and Member roles.'
+      'Public website plus Admin, Trainer and Member portals in English and Arabic (RTL); Lighthouse 100 in Accessibility, Best Practices and SEO on the live site.',
+      'Memberships: sell, renew, freeze and cancel with partial refund; class booking with capacity, trainer-clash and cancellation-deadline rules; QR check-in.',
+      'Members pay by InstaPay, mobile wallet or bank transfer and send a payment request; staff approve it in one step (Paymob-ready gateway abstraction for online cards).',
+      'Live staff notifications over SignalR for sign-ups, payment requests and bookings; reports and Excel exports; an audit log of sensitive staff actions.',
+      '15-minute JWT access tokens plus rotating, hashed refresh tokens in an HttpOnly cookie with reuse detection; role-based policies, rate limiting and lockout.',
+      'k6 load test: 150 → 1,705 requests/s and p95 735 → 57 ms, using covering indexes, output caching and response compression; ready to run several API instances with Redis.'
     ],
-    architecture: '3-layer architecture on the backend (ASP.NET Core 10 Web API -> Business Logic Layer -> Data Access Layer with EF Core 10, Generic Repository and Unit of Work) on SQL Server. Frontend built with Next.js 16 App Router, TypeScript, TanStack Query for server state, Redux Toolkit for auth/UI state, and Tailwind CSS 4 + shadcn/ui.',
-    challenges: 'Enforcing business rules (class capacity, trainer schedule clashes, membership freeze/renew/refund limits) atomically, with transactions and RowVersion concurrency, while supporting full RTL rendering.',
-    solutions: 'FluentValidation validators plus business-rule checks in the service layer returning a Result<T> with machine-readable error codes; Unit of Work transactions and RowVersion optimistic concurrency; next-intl with locale-aware routing and an RTL layout, plus a self-hosted Arabic font that removed layout shift.',
+    architecture: '3-layer architecture on the backend (ASP.NET Core 10 Web API -> Business Logic Layer -> Data Access Layer with EF Core 10, Generic Repository and Unit of Work) on SQL Server, with SignalR for live notifications. The Next.js 16 App Router frontend proxies the API so the refresh-token cookie stays first-party; TanStack Query for server state, Redux Toolkit for auth/UI state and Tailwind CSS 4 + shadcn/ui.',
+    challenges: 'Enforcing business rules (class capacity, trainer clashes, membership freeze/renew/refund limits) correctly under concurrent use, keeping sessions secure, and staying fast with thousands of members.',
+    solutions: 'Business rules live in the service layer and return a Result<T> with 60+ machine-readable error codes as Problem Details; Unit of Work transactions and RowVersion concurrency keep data consistent; rotating refresh tokens with reuse detection protect sessions; measured with k6 and fixed the slow queries with covering indexes and caching.',
     githubUrl: 'https://github.com/Fady519/GymManagementSystem',
     liveUrl: 'https://power-fitness-gym.vercel.app',
     demoCredentials: [
@@ -148,25 +152,47 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'e-commerce-fullstack',
-    title: 'LuxeStore — Full-Stack E-Commerce Platform',
+    title: 'Velora — Online Store',
     category: 'Full-Stack',
-    description: 'A full-stack store combining an ASP.NET Core 10 Web API and a React 19 storefront: SQL Server-backed baskets, tag-evicted output caching, Cash on Delivery or a Stripe test-mode PaymentIntent, and an admin console.',
-    longDescription: 'LuxeStore is a full-stack e-commerce system: an ASP.NET Core 10 Web API (Onion Architecture with Domain, Persistence, Services and Presentation layers, EF Core 10, SQL Server) and a React 19 + Vite SPA with plain CSS and a persisted dark/light theme. Baskets are stored in SQL Server with server-side pricing and owner-only access, catalog responses use ASP.NET Core Output Caching evicted by tag on admin changes, and orders are placed with Cash on Delivery or a Stripe test-mode PaymentIntent created on the server, with stock checks (409 when insufficient). ASP.NET Core Identity + JWT provide Admin/Customer roles with lockout and login rate limiting. Includes an admin console (products with image upload, brands/types, order status, sales, a 7-day sales chart and low-stock alerts) and Vitest, Playwright and xUnit tests.',
-    techStack: ['ASP.NET Core 10 Web API', 'C#', 'EF Core 10', 'SQL Server', 'Output Caching', 'Stripe (test mode)', 'JWT Bearer', 'React 19', 'Vite', 'CSS', 'Vitest', 'Playwright'],
+    description: 'A full-stack online store: an Onion Architecture ASP.NET Core 10 API and a React 19 storefront with 149 products, guest cart, discount codes, verified-buyer reviews, Stripe or cash on delivery, and an admin console.',
+    longDescription: 'Velora is a full-stack e-commerce platform: an ASP.NET Core 10 Web API (Onion Architecture with Domain, Persistence, Services and Presentation layers, EF Core 10, SQL Server) and a React 19 + Vite storefront with a light / dark design system. It has 149 products in 12 categories with prices in EGP, a guest cart that merges into the account on sign-in, discount codes, reviews only from customers who received the product, and checkout with cash on delivery or card through Stripe’s Payment Element (test mode). Stock and coupon limits are reserved atomically, so nothing is oversold, and the admin console covers revenue, products, orders, customers and discount codes. It started as a backend-only Web API and grew into this full-stack product.',
+    techStack: ['ASP.NET Core 10 Web API', 'C#', 'EF Core 10', 'SQL Server', 'Identity + JWT', 'Output Caching', 'Stripe (test mode)', 'Serilog', 'React 19', 'Vite', 'Vitest', 'Playwright', 'k6'],
     features: [
-      'Onion Architecture separating domain entities from persistence, services and Web API controllers.',
-      'SQL Server-backed baskets (Baskets + BasketItems) with server-side pricing and owner-only access, plus tag-evicted output caching for the catalog.',
-      'Checkout with Cash on Delivery, or a Stripe test-mode PaymentIntent created on the server (server-computed amount, signature-verified webhook). The card form is a demo: card details are not sent to Stripe yet.',
-      'Role-based access control with ASP.NET Core Identity, JWT Bearer tokens, account lockout and login rate limiting.',
-      'Admin console with total sales, order count, a 7-day sales chart, top sellers, low-stock alerts, product/brand/type management and order status updates.',
-      'Catalog with category and brand filters, name/price sorting, name search and pagination.',
-      'Vitest component tests, Playwright end-to-end scenarios and xUnit integration tests.'
+      '149 products in 12 categories with infinite scroll, filters, search and sorting; prices in EGP and light / dark themes.',
+      'Guest cart and wishlist that move into the account on sign-in; prices and totals always come from the server.',
+      'Discount codes with a minimum order, end date and usage limit, and reviews only from customers whose order was delivered.',
+      'Checkout with cash on delivery or Stripe’s Payment Element (test mode); the server checks the payment with Stripe, and a signed webhook backs it up.',
+      'Stock and coupon uses reserved with atomic SQL updates inside the order transaction, so the last item can’t be sold twice.',
+      'Every endpoint private unless marked public (checked by a test), rate limiting, security headers, tag-evicted output caching, health checks and Serilog logging.',
+      'Admin console: revenue and 7-day sales, top sellers, low-stock alerts, products, categories, brands, orders, customers and discount codes.'
     ],
-    architecture: 'Onion Architecture on the backend (Domain, Persistence, Services, Presentation, Web host) with Generic Repository, Unit of Work and Specification patterns. React 19 frontend with Context API (auth, cart, theme), a typed fetch-based API client (api.ts) and plain CSS.',
-    challenges: 'Keeping prices trustworthy, isolating carts between accounts, and keeping cached catalog data fresh.',
-    solutions: 'Stored baskets in SQL Server with prices always read from the catalog and owner-only access (404 for anyone else), verified Stripe webhooks by signature, and evicted the catalog output cache by tag whenever products, brands or types change.',
+    architecture: 'Onion Architecture on the backend (Domain, Persistence, Services, Presentation, Web host) with Generic Repository, Unit of Work and Specification patterns, Result-based errors as RFC 9457 Problem Details, and xUnit integration tests on a real SQL Server. React 19 frontend with Context API (auth, cart, theme), a typed API client and a plain-CSS design system.',
+    challenges: 'Keeping orders correct when many people buy at once (the last item, a limited coupon), never trusting prices or payment results from the browser, and keeping cached catalog data fresh.',
+    solutions: 'Stock and coupon uses are taken with conditional UPDATEs (… WHERE Stock >= quantity) inside the order transaction and return 409 when they fail; totals are computed on the server and the API asks Stripe for the payment status before marking an order paid; the catalog cache is evicted by tag whenever an admin changes a product.',
     githubUrl: 'https://github.com/Fady519/Ecommerce-FullStack',
     liveUrl: 'https://ecommerce-full-stack-nine.vercel.app'
+  },
+  {
+    id: 'vaultshare',
+    title: 'VaultShare — Graduation Project',
+    category: 'Frontend',
+    description: 'Our CS graduation project: encrypted file sharing where files are encrypted in the browser before upload. I built the React + TypeScript frontend and the in-browser encryption.',
+    longDescription: 'VaultShare is our Computer Science graduation project at HTI, built by a team of three: frontend and client-side cryptography (me), backend architecture (ASP.NET Core 10) and application security. Files, file names and notes are encrypted inside the browser tab with AES-256-GCM before upload, and sharing wraps each file key to the recipient’s RSA-4096 public key, so the server only ever stores ciphertext. My part was the whole React 18 + TypeScript + Vite single-page app: the encryption engine on the Web Crypto API with Argon2id in a Web Worker, in-tab previews decrypted in memory, secure share links, the admin dashboard and the design system.',
+    techStack: ['React 18', 'TypeScript', 'Vite', 'Web Crypto API', 'Web Workers', 'Argon2id (hash-wasm)', 'TanStack Query', 'Zustand', 'Three.js', 'ASP.NET Core 10 (team)'],
+    features: [
+      'My role: the full React 18 + TypeScript frontend and the client-side encryption (team of 3: frontend, backend, security).',
+      'Every file encrypted in the browser with AES-256-GCM in 4 MiB chunks before upload; sharing wraps the file key to each recipient’s RSA-4096-OAEP public key.',
+      'Password key derivation with Argon2id (64 MiB) in a Web Worker, so the UI never freezes, plus a 12-word recovery kit.',
+      'In-tab previews decrypted in memory: PDF, images, video, audio, CSV, JSON, code and ZIP archives.',
+      'Share links for guests without an account, with expiry and password, where the key stays in the URL fragment and never reaches the server.',
+      'Admin dashboard with KPI cards, 14-day activity and storage charts, session revocation and in-browser verification of the SHA-256 audit chain.',
+      'Dark / light design system and a lazy-loaded Three.js 3D emblem on the landing page.'
+    ],
+    architecture: 'React 18 + TypeScript SPA (Vite) organized by feature (auth, vaults, files and previews, sharing, settings, admin), with a typed API client and TanStack Query hooks, Zustand for client state, and a crypto module (Web Crypto AES/RSA, an Argon2id Web Worker and BIP-39 recovery words). The backend is an ASP.NET Core 10 Clean Architecture API built by a teammate.',
+    challenges: 'Encrypting and decrypting large files in the browser without freezing the page, and previewing them without ever writing plaintext to disk.',
+    solutions: 'Files are processed in 4 MiB chunks and the expensive Argon2id key derivation runs in a Web Worker; previews are decrypted into memory and shown through revocable blob: URLs, and keys are wiped from memory after idle time.',
+    githubUrl: 'https://github.com/Fady519/vaultshare-web',
+    liveUrl: 'https://vaultshare.runasp.net'
   },
   {
     id: 'advanced-admin-dashboard',
@@ -325,8 +351,8 @@ export const SERVICES: Service[] = [
     description: 'Tests that run against a real database, and code organized so each layer has one job.',
     iconName: 'Zap',
     features: [
-      'xUnit integration tests (379 in Power Fitness)',
-      'Playwright end-to-end & Vitest tests',
+      'xUnit integration tests (600+ cases in Power Fitness)',
+      'Playwright end-to-end, Vitest & k6 load tests',
       'Repository, Unit of Work & Specification patterns',
       'SOLID & clean code',
       'RFC 9457 Problem Details errors'
@@ -335,8 +361,8 @@ export const SERVICES: Service[] = [
 ];
 
 export const STATS = [
-  { label: 'Live Projects', value: '4' },
-  { label: 'API Endpoints in Power Fitness', value: '96' },
-  { label: 'Integration Tests in Power Fitness', value: '379' },
+  { label: 'Live Projects', value: '5' },
+  { label: 'API Endpoints in Power Fitness', value: '140+' },
+  { label: 'Integration Test Cases in Power Fitness', value: '600+' },
   { label: 'Courses Completed', value: '4' }
 ];

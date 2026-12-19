@@ -35,7 +35,7 @@ It shows my projects (with live demos and source code), the skills I used in eac
 </div>
 
 ### 1. Hero
-Greeting, CV download menu (Full-Stack, Backend and Frontend CVs) and a small C# snippet that sums up my stack.
+Greeting, CV download menu (Full-Stack, Backend and Frontend CVs, served from `public/cv`) and a small C# snippet that sums up my stack.
 ![Portfolio Hero](docs/screenshots/01_hero.png)
 
 ### 2. Projects
@@ -56,8 +56,9 @@ My Computer Science degree at HTI, the Route Academy and Metigator courses, and 
 
 | Project | Category | Highlights | Live Links |
 |---|---|---|---|
-| **🏋️ Power Fitness** | Full-Stack | 3-layer architecture, ASP.NET Core 10 Web API, Next.js 16, 96 endpoints, **379 integration tests**, English/Arabic RTL, QR check-in | [Live Demo](https://power-fitness-gym.vercel.app) · [Code](https://github.com/Fady519/GymManagementSystem) |
-| **🛍️ LuxeStore** | Full-Stack | Onion Architecture, ASP.NET Core 10, React 19, SQL Server baskets, Output Caching, Stripe (test mode) + Cash on Delivery, JWT RBAC, admin console | [Live Demo](https://ecommerce-full-stack-nine.vercel.app) · [Code](https://github.com/Fady519/Ecommerce-FullStack) |
+| **🏋️ Power Fitness** | Full-Stack | 3-layer ASP.NET Core 10 API with 140+ endpoints, Next.js 16, English/Arabic RTL, SignalR notifications, **600+ integration test cases**, k6: 150 → 1,705 req/s | [Live Demo](https://power-fitness-gym.vercel.app) · [Code](https://github.com/Fady519/GymManagementSystem) |
+| **🛍️ Velora** | Full-Stack | Onion Architecture ASP.NET Core 10 API + React 19, 149 products, guest cart, discount codes, verified-buyer reviews, Stripe Payment Element (test mode) or cash on delivery, atomic stock & coupon limits, admin console | [Live Demo](https://ecommerce-full-stack-nine.vercel.app) · [Code](https://github.com/Fady519/Ecommerce-FullStack) |
+| **🔐 VaultShare** | Graduation project (team of 3) | Zero-knowledge file sharing. **My part:** the React 18 + TypeScript frontend and in-browser encryption (Web Crypto AES-256-GCM / RSA-OAEP, Argon2id in a Web Worker), in-tab previews, admin dashboard | [Live Demo](https://vaultshare.runasp.net) · [Code](https://github.com/Fady519/vaultshare-web) |
 | **📊 Admin Dashboard** | Frontend | Frontend admin dashboard, Next.js 16, React 19, TypeScript, Recharts, FullCalendar scheduler, React Hook Form + Zod, dark mode without a theme flash | [Live Demo](https://dashboard-flax-two-20.vercel.app/login) · [Code](https://github.com/Fady519/Dashboard) |
 | **🎬 Cinema+** | Frontend | Movie & TV discovery app, React 19, TMDB REST API, YouTube trailers, watchlist saved in localStorage | [Live Demo](https://fady519.github.io/Cinema-Fady/) · [Code](https://github.com/Fady519/Cinema-Fady) |
 
@@ -114,6 +115,7 @@ Portfolio/
 ├── public/                       # Static public assets
 │   ├── certificates/             # Verified certification credentials
 │   │   └── metigator_aspnetcore.png
+│   ├── cv/                       # The three CVs linked from the Download CV menu
 │   ├── favicon.ico
 │   └── .nojekyll
 ├── src/
